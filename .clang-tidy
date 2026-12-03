@@ -1,0 +1,138 @@
+---
+Checks: >
+  -*,
+  clang-analyzer-*,
+  bugprone-*,
+  google-*,
+  cppcoreguidelines-*,
+  modernize-*,
+  performance-*,
+  misc-*,
+  readability-*,
+
+  # Naming conventions are explicitly controlled below.
+  -google-readability-namespace-comments,
+  -readability-identifier-naming
+
+WarningsAsErrors: 'cppcoreguidelines-*,bugprone-*,google-*'
+
+HeaderFilterRegex: '.*'
+ExcludeHeaderFilterRegex: '.*/(_deps|CMakeFiles)/.*'
+
+FormatStyle: file
+
+CheckOptions:
+  # ----------------------------------------------------------
+  # Macro names: UPPER_CASE
+  # ----------------------------------------------------------
+  - key: readability-identifier-naming.MacroDefinitionCase
+    value: UPPER_CASE
+
+  # ----------------------------------------------------------
+  # Template parameters: PascalCase
+  # ----------------------------------------------------------
+  - key: readability-identifier-naming.TemplateParameterCase
+    value: CamelCase
+
+  - key: readability-identifier-naming.TypeTemplateParameterCase
+    value: CamelCase
+
+  - key: readability-identifier-naming.ValueTemplateParameterCase
+    value: CamelCase
+
+  # ----------------------------------------------------------
+  # Types: snake_case
+  # ----------------------------------------------------------
+  - key: readability-identifier-naming.ClassCase
+    value: lower_case
+
+  - key: readability-identifier-naming.StructCase
+    value: lower_case
+
+  - key: readability-identifier-naming.EnumCase
+    value: lower_case
+
+  - key: readability-identifier-naming.TypeAliasCase
+    value: lower_case
+
+  - key: readability-identifier-naming.TypedefCase
+    value: lower_case
+
+  # ----------------------------------------------------------
+  # Functions and methods: snake_case
+  # ----------------------------------------------------------
+  - key: readability-identifier-naming.FunctionCase
+    value: lower_case
+
+  - key: readability-identifier-naming.MethodCase
+    value: lower_case
+
+  - key: readability-identifier-naming.VirtualMethodCase
+    value: lower_case
+
+  # ----------------------------------------------------------
+  # Variables: snake_case
+  # ----------------------------------------------------------
+  - key: readability-identifier-naming.VariableCase
+    value: lower_case
+
+  - key: readability-identifier-naming.ParameterCase
+    value: lower_case
+
+  - key: readability-identifier-naming.LocalVariableCase
+    value: lower_case
+
+  - key: readability-identifier-naming.MemberCase
+    value: lower_case
+
+  - key: readability-identifier-naming.GlobalVariableCase
+    value: lower_case
+
+  # ----------------------------------------------------------
+  # Namespaces: snake_case
+  # ----------------------------------------------------------
+  - key: readability-identifier-naming.NamespaceCase
+    value: lower_case
+
+  # ----------------------------------------------------------
+  # Constants and enumerators: snake_case
+  # ----------------------------------------------------------
+  - key: readability-identifier-naming.ConstantCase
+    value: lower_case
+
+  - key: readability-identifier-naming.EnumConstantCase
+    value: lower_case
+
+  - key: readability-identifier-naming.ConstexprVariableCase
+    value: lower_case
+
+  # ----------------------------------------------------------
+  # Private and protected data members: snake_case_
+  # ----------------------------------------------------------
+  - key: readability-identifier-naming.PrivateMemberCase
+    value: lower_case
+
+  - key: readability-identifier-naming.PrivateMemberSuffix
+    value: _
+
+  - key: readability-identifier-naming.ProtectedMemberCase
+    value: lower_case
+
+  - key: readability-identifier-naming.ProtectedMemberSuffix
+    value: _
+
+  - key: readability-identifier-naming.PublicMemberCase
+    value: lower_case
+
+  - key: readability-identifier-naming.PublicMemberSuffix
+    value: ''
+
+  # ----------------------------------------------------------
+  # Other identifiers
+  # ----------------------------------------------------------
+  - key: readability-identifier-naming.ConstantParameterCase
+    value: lower_case
+
+  - key: readability-identifier-naming.StaticVariableCase
+    value: lower_case
+
